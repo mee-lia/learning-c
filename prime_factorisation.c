@@ -37,4 +37,28 @@ int main() {
     }
 
     return 0;
-}
+} 
+
+//USING WHILE LOOP
+/*int main() {
+    int i = 2, n;
+    int isPrime = 1;
+    scanf("%d", &n);
+
+    while (i * i <= n) {
+        if (n % i == 0) {
+            isPrime = 0;
+            break;
+        }
+        i++;
+    }
+
+    if (isPrime) {
+        printf("Prime");
+    } else {
+        printf("Not prime");
+    }
+
+    return 0;
+} */
+
