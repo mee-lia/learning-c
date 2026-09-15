@@ -1,0 +1,57 @@
+/*
+## EAN-13 Check Digit
+
+European countries use a 13-digit code known as European Article Number (EAN) 
+in their manufacturing products. Each EAN ends with a check digit. The technique 
+for calculating the check digit is as follows:
+
+a. Add the second, fourth, sixth, eighth, tenth, and twelfth digits.
+b. Add the first, third, fifth, seventh, ninth, and eleventh digits.
+c. Multiply the first sum by 3 and add it to the second sum.
+d. Subtract 1 from the total.
+e. Compute the remainder when the adjusted total is divided by 10.
+f. Subtract the remainder from 9.
+
+The user will enter the first 12 digits of the EAN as a single number. Write a 
+C program to display the check digit for an EAN and the 13-digit EAN for a 
+product. The program should continuously prompt the user for an input until 
+the user enters a 12-digit number.
+
+**Example:** For input `869148426000`, the first sum is 6+1+8+2+0+0 = 17 and 
+the second sum is 8+9+4+4+6+0 = 31. Multiplying the first sum by 3 and adding 
+the second yields 82. Subtracting 1 gives 81. The remainder upon division by 
+10 yields 1. When the remainder is subtracted from 9, the check digit obtained 
+is 8.
+*/
+
+
+#include <stdio.h>
+
+int main() {
+    int arr[13], s1 = 0, s2 = 0;
+    int *ptr = &arr[0];
+
+    for (int i = 0; i < 12; i++) {
+        scanf("%d", ptr);
+        ptr++;
+    }
+
+    for (int k = 0; k < 12; k = k + 2) {
+        s1 += arr[k];
+    }
+
+    for (int l = 1; l < 12; l = l + 2) {
+        s2 += arr[l];
+    }
+
+    int final = 9 - (((s1 + s2 * 3) - 1) % 10);
+    arr[12] = final;
+
+    printf("The Code is %d", final);
+    printf("The 13-digit EAN is: ");
+    for (int j = 0; j <= 12; j++) {
+        printf("%d", arr[j]);
+    }
+
+    return 0;
+}
